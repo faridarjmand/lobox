@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Docker
+*.pid
+*.sock
+*.log
+docker-compose.override.yml
+
+# Other
+.DS_Store

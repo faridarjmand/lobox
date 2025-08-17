@@ -1,0 +1,37 @@
+stages:
+  - build
+  - test
+  - deploy
+
+variables:
+  IMAGE_NAME: "$CI_REGISTRY_IMAGE/fastapi-app"
+  DOCKER_DRIVER: overlay2
+
+before_script:
+  - docker info
+  - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+
+build:
+  stage: build
+  script:
+    - docker build -t $IMAGE_NAME:latest .
+  only:
+    - main
+
+test:
+  stage: test
+  services:
+    - name: redis:7-alpine
+      alias: redis
+  script:
+    - pip install -r requirements.txt
+    - pytest --maxfail=1 --disable-warnings -v
+  only:
+    - main
+
+deploy:
+  stage: deploy
+  script:
+    - docker push $IMAGE_NAME:latest
+  only:
+    - main
